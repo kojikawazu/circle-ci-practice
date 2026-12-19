@@ -1,12 +1,12 @@
 # CircleCI Practice
 
-CircleCI を学習・検証するための練習用プロジェクト。軽量なタスク管理アプリ（Nuxt 3）を題材に、
+CircleCI を学習・検証するための練習用プロジェクト。軽量なタスク管理アプリ（Nuxt 4）を題材に、
 **Vitest（UT）** と **Playwright（E2E）** を **CircleCI 無料枠**で自動実行する CI パイプラインを構築する。
 
 ## 概要
 
 - **題材**: タスク管理アプリ（追加 / 一覧 / 完了トグル / 削除、PostgreSQL に永続化）
-- **構成**: pnpm モノレポ。`apps/web`（Nuxt 3 + Nitro `server/api`）/ `packages/shared`（型 + zod）
+- **構成**: pnpm モノレポ。`apps/web`（Nuxt 4 + Nitro `server/api`）/ `packages/shared`（型 + zod）
 - **DB**: PostgreSQL 16（Docker）、Drizzle ORM
 - **CI**: CircleCI（`unit` → `e2e`、Linux / Free プラン）
 
@@ -16,7 +16,7 @@ CircleCI を学習・検証するための練習用プロジェクト。軽量�
 
 ## セットアップ
 
-前提: Node.js 20 / pnpm / Docker
+前提: Node.js 22.22.3+ または 24.15+ / pnpm / Docker
 
 ```bash
 corepack enable                 # pnpm を有効化

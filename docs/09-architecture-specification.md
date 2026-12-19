@@ -17,7 +17,7 @@
 | レイヤー | 技術 |
 |----------|------|
 | モノレポ | pnpm workspaces（`apps/*`, `packages/*`） |
-| フロント | Nuxt 3 / Vue 3 |
+| フロント | Nuxt 4 / Vue 3 |
 | スタイル | TailwindCSS v4（`@tailwindcss/vite`） |
 | サーバ（API） | Nuxt Nitro `server/api`（別バックエンドなし） |
 | データ層 | Drizzle ORM + `postgres`（postgres.js ドライバ） |
@@ -27,7 +27,7 @@
 | UT | Vitest（+ happy-dom / Vue Test Utils） |
 | E2E | Playwright（Chromium） |
 | CI | CircleCI（Free / Linux Docker executor） |
-| ランタイム | Node.js 20 LTS |
+| ランタイム | Node.js 22.22.3+ または 24.15+ |
 
 ## 構成方針
 
@@ -39,7 +39,7 @@
 ```
 circle-ci-practice/
 ├── .circleci/config.yml      # CI 定義
-├── apps/web/                 # Nuxt 3（UI + server/api + db）
+├── apps/web/                 # Nuxt 4（UI + server/api + db）
 ├── packages/shared/          # Task 型 + zod（front/server 共用）
 ├── docker-compose.yml        # ローカル Postgres
 └── pnpm-workspace.yaml
@@ -50,7 +50,7 @@ circle-ci-practice/
 ```mermaid
 flowchart LR
     User([ユーザー]) --> UI[Nuxt 画面/コンポーネント]
-    subgraph Nuxt[Nuxt 3 アプリ]
+    subgraph Nuxt[Nuxt 4 アプリ]
       UI -->|$fetch /api/tasks| API[Nitro server/api]
       API -->|Drizzle| ORM[Drizzle ORM]
     end
@@ -71,7 +71,7 @@ flowchart LR
 ## ローカル開発セットアップ
 
 ```bash
-# 1. 前提ツール: Node 20 / pnpm / Docker
+# 1. 前提ツール: Node 22.22.3+ または 24.15+ / pnpm / Docker
 corepack enable                 # pnpm を有効化
 
 # 2. 依存インストール
@@ -101,7 +101,7 @@ pnpm build && pnpm test:e2e     # Playwright（実 Postgres）
 ### CI フロー（CircleCI / `.circleci/config.yml`）
 
 - トリガー: GitHub への push。
-- **job `unit`**: `cimg/node:20`。`pnpm install`（store キャッシュ）→ `lint` → `test:unit`（DB 不要）。
+- **job `unit`**: `cimg/node:22.24`。`pnpm install`（store キャッシュ）→ `lint` → `test:unit`（DB 不要）。
 - **job `e2e`**: primary = Playwright 公式イメージ（ブラウザ同梱）、service = `cimg/postgres:16`。
   `pnpm install` → Postgres 起動待ち → `db:migrate` → `nuxt build` → `playwright test` → レポートを artifacts 保存。
 - **workflow**: `unit` → 成功後 `e2e`（無料 credit 節約のため直列）。全ジョブ Linux。

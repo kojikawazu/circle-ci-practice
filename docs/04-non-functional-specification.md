@@ -41,5 +41,5 @@ API のステータスコード契約は [`07-api-specification.md`](./07-api-sp
 ## 対応環境
 
 - モダンブラウザ最新版（Chromium 系。E2E は Playwright の Chromium で検証）。
-- Node.js 20 LTS。pnpm。Docker（ローカル Postgres）。
+- Node.js 22.22.3+ または 24.15+。pnpm。Docker（ローカル Postgres）。
 - CI 実行環境: CircleCI（Linux / Docker executor）。

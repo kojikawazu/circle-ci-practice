@@ -11,7 +11,7 @@ globs: ".circleci/**"
 
 - 設定は `.circleci/config.yml` に集約し、**`version: 2.1`** を使う。
 - **複数 job で同じ手順を繰り返さない。** `commands:` に切り出して再利用する（例: pnpm セットアップ + 依存インストール）。同じ `run` を 3 回書きたくなったら `commands:` へ（`duplication.md`）。
-- **ツールのバージョンを固定する。** Docker イメージは `cimg/node:22.14` のようにタグを明示し、`latest` を使わない。pnpm は `packageManager` の値と一致させる（**片方だけ上げるとローカルと CI が食い違う**）。
+- **ツールのバージョンを固定する。** Docker イメージは `cimg/node:22.24` のようにタグを明示し、`latest` を使わない。pnpm は `packageManager` の値と一致させる（**片方だけ上げるとローカルと CI が食い違う**）。
 - **job は「速く落ちる順」に並べる。** 依存は `requires` で宣言し、軽い検証（型チェック・UT）を重い E2E の前段に置く。
 - `.circleci/config.yml` を変更した PR では、**その設定自体が通ることを CI で確認する**（設定変更は必ず CI を回す）。
 
