@@ -42,8 +42,14 @@ describe('createTaskSchema', () => {
     ).toBe(false)
   })
 
-  it('title 欠落は拒否する', () => {
-    expect(createTaskSchema.safeParse({}).success).toBe(false)
+  it('title 欠落は「必須」のエラー文言で拒否する', () => {
+    const r = createTaskSchema.safeParse({})
+    expect(r.error?.issues.map((i) => i.message)).toEqual(['title は必須です'])
+  })
+
+  it.each([null, 123])('title の型違い（%s）は「文字列」のエラー文言で拒否する', (title) => {
+    const r = createTaskSchema.safeParse({ title })
+    expect(r.error?.issues.map((i) => i.message)).toEqual(['title は文字列です'])
   })
 })
 
@@ -75,7 +81,8 @@ describe('taskIdSchema', () => {
   })
 
   it('UUID でない文字列は拒否する', () => {
-    expect(taskIdSchema.safeParse('abc').success).toBe(false)
+    const r = taskIdSchema.safeParse('abc')
+    expect(r.error?.issues.map((i) => i.message)).toEqual(['不正なタスク ID です'])
   })
 
   it('undefined は拒否する', () => {

@@ -27,7 +27,7 @@ jobs:
   # UT: lint(typecheck) + Vitest。DB 不要
   unit:
     docker:
-      - image: cimg/node:22.14
+      - image: cimg/node:22.24
     steps:
       - checkout
       - setup_pnpm

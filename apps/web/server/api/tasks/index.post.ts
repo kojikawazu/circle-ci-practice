@@ -31,6 +31,13 @@ export default defineEventHandler(async (event) => {
     .values({ title: parsed.data.title })
     .returning()
 
+  // INSERT が成功すれば必ず 1 行返るため、通常は到達しない。型の上では
+  // `undefined` があり得るので、`!` で黙らせず明示的に 500 として失敗させる。
+  if (!row) {
+    console.error(new Error('INSERT INTO tasks returned no row'))
+    throw createError({ statusCode: 500, statusMessage: 'Failed to create task' })
+  }
+
   // 201 Created を明示する（既定の 200 のままにしない）
   setResponseStatus(event, 201)
   return serializeTask(row)

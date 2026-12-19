@@ -1,3 +1,13 @@
 packages:
   - apps/*
   - packages/*
+
+# 親パッケージが脆弱な版を固定していて、通常の更新では直せない間接依存だけを引き上げる。
+# 影響を広げないよう「親>子」で対象を限定する。親が修正版へ追従したら該当行を削除する
+# （削除して `pnpm install` → `pnpm audit` で再発しなければ不要になっている）。
+overrides:
+  '@mapbox/node-pre-gyp>tar': ^8.0.2
+  'js-beautify>glob': ^14.0.6
+  'editorconfig>minimatch': ^11.0.8
+  '@esbuild-kit/core-utils>esbuild': ^0.25.4
+  'readdir-glob>minimatch': ^11.0.8

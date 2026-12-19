@@ -25,7 +25,7 @@
 | Job | 1 つの実行環境で走る step の集まり。job ごとにコンテナは使い捨てで、状態は引き継がれない。 | `unit`（lint + Vitest）と `e2e`（migrate + build + Playwright）。 |
 | Step | job 内の 1 コマンド。`run` のほか `checkout` / `restore_cache` などの組み込み step がある。 | `Run migrations` は `pnpm db:migrate` を実行する。 |
 | Executor | job を動かす実行環境の種類（docker / machine / macos など）。 | 本プロジェクトは全て `docker` executor。 |
-| Primary container | `docker:` リストの**先頭**イメージ。step は必ずここで実行される。 | `unit` は `cimg/node:22.14`、`e2e` は `mcr.microsoft.com/playwright:v1.61.0-jammy`。 |
+| Primary container | `docker:` リストの**先頭**イメージ。step は必ずここで実行される。 | `unit` は `cimg/node:22.24`、`e2e` は `mcr.microsoft.com/playwright:v1.61.0-jammy`。 |
 | Service container | `docker:` の 2 番目以降のイメージ。primary と**同じネットワーク名前空間**を共有するため `localhost` で到達できる。 | `e2e` の `cimg/postgres:16.4` に `postgres://...@localhost:5432/tasks` で接続する。 |
 | `requires` | workflow で job の依存を宣言するキー。前段が成功した場合のみ後段が走る。 | `e2e` は `requires: [unit]`。速く落ちる UT を先に通し、重い E2E の無駄実行を防ぐ。 |
 | Reusable command | `commands:` で定義し、複数 job から呼べる step の集まり。設定の重複を減らす。 | `setup_pnpm`（corepack 有効化 → キャッシュ復元 → `pnpm install` → キャッシュ保存）を `unit` / `e2e` の両方で使う。 |
@@ -37,7 +37,7 @@
 | Orb | 再利用可能な設定パッケージ。`version: 2.1` で利用できる。 | 本プロジェクトは無料枠の学習目的で orb を使わず、素の step で書いている。 |
 | `checkout` | リポジトリを実行環境へ clone する組み込み step。コンテナは毎回まっさらなので必須。 | 各 job の先頭。 |
 
-### アプリケーション（Nuxt 3 / Nitro）
+### アプリケーション（Nuxt 4 / Nitro）
 
 | 用語 | 意味 | このプロジェクトでの例 |
 |---|---|---|
@@ -81,7 +81,7 @@
 |---|---|---|
 | CircleCI Configuration Reference | `config.yml` のキー（jobs / workflows / commands / cache）の正本 | https://circleci.com/docs/configuration-reference/ |
 | CircleCI Convenience Images | `cimg/node`・`cimg/postgres` のタグと同梱ツール | https://circleci.com/developer/images |
-| Nuxt 3 | アプリ本体・Nitro の `server/api`・`runtimeConfig` | https://nuxt.com/docs |
+| Nuxt 4 | アプリ本体・Nitro の `server/api`・`runtimeConfig` | https://nuxt.com/docs |
 | Drizzle ORM / drizzle-kit | スキーマ定義とマイグレーション | https://orm.drizzle.team/docs/overview |
 | Zod | 入力検証スキーマ（`packages/shared`） | https://zod.dev/ |
 | Vitest | UT ランナー | https://vitest.dev/ |

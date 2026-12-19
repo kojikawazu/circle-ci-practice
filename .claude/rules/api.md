@@ -1,9 +1,9 @@
 ---
-description: Nuxt 3 Server API（Nitro）の設計・レスポンス整形・バリデーション
+description: Nuxt 4 Server API（Nitro）の設計・レスポンス整形・バリデーション
 globs: "apps/web/server/**"
 ---
 
-# API ルール（Nuxt 3 Server API / Nitro）
+# API ルール（Nuxt 4 Server API / Nitro）
 
 ## 設計方針
 

@@ -18,7 +18,10 @@ export const TITLE_MAX = 200
  * 先に長さを見ると `"   "`（空白のみ）が「1 文字以上」として通ってしまう。
  */
 export const titleSchema = z
-  .string({ required_error: 'title は必須です', invalid_type_error: 'title は文字列です' })
+  .string({
+    // 未指定と型違いで文言を分ける。どちらも同じ invalid_type になるため、入力値で判別する
+    error: (issue) => (issue.input === undefined ? 'title は必須です' : 'title は文字列です'),
+  })
   .transform((v) => v.trim())
   .pipe(
     z
@@ -53,7 +56,7 @@ export const updateTaskSchema = z
  * URL から来る値は常に文字列であり、型では守れない。UUID 以外を DB へ渡すと
  * PostgreSQL 側で型エラー（500）になるため、ここで弾いて 400 を返す。
  */
-export const taskIdSchema = z.string().uuid('不正なタスク ID です')
+export const taskIdSchema = z.uuid('不正なタスク ID です')
 
 /** POST の入力型。**スキーマから導出**し、同じ形を手書きで二重定義しない */
 export type CreateTaskInput = z.infer<typeof createTaskSchema>

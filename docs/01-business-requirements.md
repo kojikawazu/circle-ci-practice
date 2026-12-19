@@ -27,7 +27,7 @@
 
 ## スコープ
 
-- タスク管理アプリ（追加・一覧・完了トグル・削除）を Nuxt 3 で実装する。
+- タスク管理アプリ（追加・一覧・完了トグル・削除）を Nuxt 4 で実装する。
 - データは PostgreSQL に永続化する（Nuxt の server エンジン Nitro `server/api` 経由）。
 - Vitest による UT（ロジック中心・DB モック）を用意する。
 - Playwright による E2E（実 Postgres で永続化まで検証）を用意する。
@@ -53,7 +53,7 @@
 | 決定 | 内容 | 理由 |
 |------|------|------|
 | パッケージ管理 | pnpm workspaces（モノレポ） | ディスク効率が良く CI キャッシュと相性が良い |
-| UI | Nuxt 3 + TailwindCSS v4 | 指定スタック。Tailwind v4 は `@tailwindcss/vite` で設定が最小 |
+| UI | Nuxt 4 + TailwindCSS v4 | 指定スタック。Tailwind v4 は `@tailwindcss/vite` で設定が最小 |
 | バックエンド | 別サーバを立てず Nuxt の Nitro `server/api` で完結 | 「front だけ」を維持しつつ DB アクセスを実現 |
 | データ層 | Drizzle ORM | TS ファースト・依存が薄く、Nitro バンドル/CI 起動と相性が良い |
 | （不採用）TypeORM | デコレータ + reflect-metadata + ドライバ動的 require | Nitro（Rollup/esbuild）でバンドルすると壊れやすい |
